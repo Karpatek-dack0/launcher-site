@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DezoClient — szybki i bezpieczny launcher Minecraft</title>
-<meta name="description" content="DezoClient to darmowy launcher Minecraft z ponad 70 modami wydajności, logowaniem Microsoft, modami z Modrinth i jasnymi zasadami prywatności.">
+<meta name="description" content="DezoClient to darmowy launcher Minecraft z własnym Dezo Modem, ponad 70 modami wydajności, wersjami od 1.19.4 do 26.3, logowaniem Microsoft i jasnymi zasadami prywatności.">
 <meta name="theme-color" content="#09090c">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +283,9 @@ header.solid{background:rgba(9,9,12,.8);backdrop-filter:blur(14px);-webkit-backd
 .track .th{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:4px solid var(--ac);box-shadow:0 0 0 6px rgba(255,122,61,.18)}
 .lbtn{height:32px;padding:0 13px;border-radius:10px;display:grid;place-items:center;background:#1a1a21;border:1px solid rgba(255,255,255,.1);font-weight:600;font-size:12px;transition:all .3s}
 .lbtn.ok{color:#8ff3c6;border-color:rgba(61,220,151,.4);background:#10261d}
+.lang{display:flex;gap:4px;flex:none}
+.lang b{height:28px;padding:0 10px;border-radius:8px;display:grid;place-items:center;background:#1a1a21;border:1px solid rgba(255,255,255,.1);font-size:11.5px;font-weight:600;color:#cfccd4;transition:background .3s,border-color .3s,color .3s}
+.lang b.on{background:var(--ac);border-color:var(--ac);color:#fff}
 
 /* kursor demo i toast w oknie */
 .cur{position:absolute;left:0;top:0;z-index:20;width:22px;height:22px;pointer-events:none;transition:transform .75s cubic-bezier(.45,0,.2,1),opacity .4s;opacity:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
@@ -362,6 +365,9 @@ section{padding:6rem 0}
 .accs div{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;background:var(--c1);border:1px solid var(--b);font-size:.88rem;font-weight:600}
 .accs small{margin-left:auto;color:var(--mu);font-weight:500;font-size:.78rem}
 .accs .msq{display:grid;grid-template-columns:.55rem .55rem;gap:2px}.accs .msq i{width:.55rem;height:.55rem}
+.accs .lg{width:1.35rem;height:.95rem;border-radius:.2rem;display:grid;place-items:center;font-size:.55rem;font-weight:800;letter-spacing:.02em;flex:none}
+.accs .lg.pl{background:linear-gradient(#fff 50%,#dc143c 50%)}
+.accs .lg.en{background:#1f3a93;color:#fff}
 .accs .off{width:1.15rem;height:1.15rem;border-radius:.3rem;background:linear-gradient(#3b2a1d 40%,#b88a6a 40%)}
 .fps{display:flex;gap:1.6rem;margin-top:1.2rem;font-size:.85rem;color:var(--mu);flex-wrap:wrap}
 .fps b{display:block;font:800 1.8rem var(--display);color:var(--tx);letter-spacing:-.03em}
@@ -524,13 +530,13 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
 <main id="top">
   <!-- ============ HERO ============ -->
   <div class="wrap hero">
-    <a class="eyebrow rv" style="--d:.35s" href="#nowosci"><b>NOWOŚĆ</b>DezoClient v4.4: nowy wygląd i mocniejsza ochrona</a>
+    <a class="eyebrow rv" style="--d:.35s" href="#nowosci"><b>NOWOŚĆ</b>DezoClient v4.6: własny Dezo Mod, wersje do 26.3 i język angielski</a>
     <h1 aria-label="Graj płynniej od pierwszego kliknięcia">
       <span class="w" style="--i:0">Graj</span> <span class="w grad" style="--i:1">płynniej</span> <span class="w" style="--i:2">od</span> <span class="w" style="--i:3">pierwszego</span> <span class="w" style="--i:4">kliknięcia</span>
     </h1>
-    <p class="lead rv" style="--d:.95s">Ponad 70 modów wydajności skonfigurowanych za Ciebie, mody z Modrinth jednym kliknięciem i logowanie przez Microsoft. Bez reklam, bez śledzenia, bez zabawy w konfigurację.</p>
+    <p class="lead rv" style="--d:.95s">Własny Dezo Mod z HUD-em i optymalizacjami, ponad 70 modów wydajności skonfigurowanych za Ciebie i mody z Modrinth jednym kliknięciem. Bez reklam, bez śledzenia, bez zabawy w konfigurację.</p>
     <div class="cta rv" style="--d:1.05s">
-      <a class="btn pr js-dl" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Pobierz za darmo <small class="js-ver">v4.4</small></a>
+      <a class="btn pr js-dl" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Pobierz za darmo <small class="js-ver">v4.6</small></a>
       <a class="btn gh" href="#podglad">Zobacz, jak działa</a>
     </div>
     <div class="trust rv" style="--d:1.15s">
@@ -552,7 +558,7 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
             <div class="screen" id="screen">
               <div class="lw" id="lw">
                 <div class="ltop">
-                  <div class="lbrand"><img src="logo.svg" alt=""><div><b>DEZOCLIENT</b><small>Launcher v4.4</small></div></div>
+                  <div class="lbrand"><img src="logo.svg" alt=""><div><b>DEZOCLIENT</b><small>Launcher v4.6</small></div></div>
                   <div class="lnav" id="lnav">
                     <div class="lind" id="lind"></div>
                     <button class="on" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Graj</button>
@@ -572,26 +578,26 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
                   <div class="lpane on" data-p="0">
                     <div class="lhero">
                       <div class="sun"></div>
-                      <div class="chipsv" id="chipsv"><span>1.19.4</span><span>1.20.2</span><span>1.20.4</span><span>1.21</span><span class="on ok">1.21.4</span><span class="ok">1.21.11</span></div>
+                      <div class="chipsv" id="chipsv"><span>1.20.4</span><span>1.21</span><span class="on ok">1.21.4</span><span class="ok">1.21.11</span><span>26.1</span><span>26.3</span></div>
                       <div class="pillsr"><span>&gt;_ Konsola</span><span>Folder</span></div>
                       <div class="fig" id="fig" aria-hidden="true"><div class="shadow"></div><div class="rot" id="rot"></div></div>
                       <div class="ltext">
                         <small>Witaj ponownie,</small>
                         <h5>Gracz</h5>
-                        <p>Zoptymalizowany Minecraft z ponad 70 modami wydajności. Wybierz wersję i graj.</p>
+                        <p>Minecraft z Dezo Modem i ponad 70 modami wydajności. Wybierz wersję i graj.</p>
                         <div class="lcta"><div class="lplay" id="lplay"><span id="lpl">▶ GRAJ</span><small id="lps">Minecraft 1.21.4 · Fabric</small><i class="pb" id="lpb"></i></div><div class="lver">1.21.4 ⌃</div></div>
                         <div class="lstat" id="lstat"></div>
                       </div>
                     </div>
                     <div class="lrow">
                       <div class="lcard"><div class="hd"><span class="lbl">SERWERY PARTNERSKIE</span><a>Wszystkie →</a></div><div class="srv"><span class="gg">GG</span><div><b>anarchia.gg</b><small id="pingt">17 872 graczy · 94 ms</small></div><span class="cp">IP</span></div></div>
-                      <div class="lcard"><div class="hd"><span class="lbl">NOWOŚCI</span></div><div class="news"><img src="logo.svg" alt=""><small>NOWA WERSJA</small><b>Aktualizacja v4.4</b></div></div>
-                      <div class="lcard"><div class="hd"><span class="lbl">TWOJA INSTALACJA</span><a>Ustawienia →</a></div><div class="qs"><div><small>Mody</small><b id="qm">71</b></div><div><small>Pamięć RAM</small><b id="qr">4 GB</b></div><div><small>Czas gry</small><b>4 h 52 min</b></div><div><small>Ostatnia gra</small><b>wczoraj</b></div></div></div>
+                      <div class="lcard"><div class="hd"><span class="lbl">NOWOŚCI</span></div><div class="news"><img src="logo.svg" alt=""><small>NOWA WERSJA</small><b>Aktualizacja v4.6</b></div></div>
+                      <div class="lcard"><div class="hd"><span class="lbl">TWOJA INSTALACJA</span><a>Ustawienia →</a></div><div class="qs"><div><small>Mody</small><b id="qm">76</b></div><div><small>Pamięć RAM</small><b id="qr">4 GB</b></div><div><small>Czas gry</small><b>4 h 52 min</b></div><div><small>Ostatnia gra</small><b>wczoraj</b></div></div></div>
                     </div>
                   </div>
                   <!-- Mody -->
                   <div class="lpane" data-p="1">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-end" class="lph"><div><h4>Mody</h4><p>Fabric 1.21.4 · mody z Modrinth</p></div><div class="ltabs"><span class="on">Odkrywaj</span><span>Zainstalowane</span></div></div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end" class="lph"><div><h4>Mody</h4><p>Fabric 1.21.4 · Modrinth albo przeciągnij plik .jar</p></div><div class="ltabs"><span class="on">Odkrywaj</span><span>Bazowe</span><span>Własne</span></div></div>
                     <div class="lsearch"><div class="in" id="msin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="q" id="mq"></span><span class="caret"></span></div><div class="go">Szukaj</div></div>
                     <div class="mods">
                       <div class="mgrid" id="mgrid"></div>
@@ -617,9 +623,10 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
                         <div class="srow"><span>Ukryj launcher podczas gry<small>Oszczędza zasoby w trakcie gry.</small></span><span class="tg" id="tgh"></span></div>
                       </div>
                       <div class="lcard sec"><h6><i></i>Launcher</h6>
+                        <div class="srow"><span>Język<small>Zmienia się od razu, bez restartu.</small></span><span class="lang" id="lang"><b class="on">Polski</b><b>English</b></span></div>
                         <div class="srow"><span>Dźwięki interfejsu</span><span class="tg on"></span></div>
                         <div class="srow"><span>Sprawdzaj aktualizacje przy starcie</span><span class="tg on"></span></div>
-                        <div class="srow"><span>Aktualizacje<small id="updt">Zainstalowana wersja: v4.4</small></span><span class="lbtn" id="updb">Szukaj</span></div>
+                        <div class="srow"><span>Aktualizacje<small id="updt">Zainstalowana wersja: v4.6</small></span><span class="lbtn" id="updb">Szukaj</span></div>
                       </div>
                     </div>
                   </div>
@@ -644,13 +651,13 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
   </div>
 
   <div class="tape" aria-hidden="true"><div class="tape-in">
-    <span>Ponad 70 modów wydajności</span><span>Logowanie Microsoft</span><span>Mody z Modrinth</span><span>Automatyczne aktualizacje</span><span>Java w zestawie</span><span>Bez reklam</span>
-    <span>Ponad 70 modów wydajności</span><span>Logowanie Microsoft</span><span>Mody z Modrinth</span><span>Automatyczne aktualizacje</span><span>Java w zestawie</span><span>Bez reklam</span>
+    <span>Dezo Mod w zestawie</span><span>Ponad 70 modów wydajności</span><span>Wersje 1.19.4–26.3</span><span>Polski i English</span><span>Mody z Modrinth</span><span>Logowanie Microsoft</span><span>Bez reklam</span>
+    <span>Dezo Mod w zestawie</span><span>Ponad 70 modów wydajności</span><span>Wersje 1.19.4–26.3</span><span>Polski i English</span><span>Mody z Modrinth</span><span>Logowanie Microsoft</span><span>Bez reklam</span>
   </div></div>
 
   <div class="wrap stats">
     <div class="stat rv"><b class="grad"><em class="cnt" data-to="70">0</em>+</b><span>modów wydajności skonfigurowanych od razu</span></div>
-    <div class="stat rv" style="--d:.08s"><b><em class="cnt" data-to="6">0</em></b><span>wersji Minecrafta, od 1.19.4 do 1.21.11</span></div>
+    <div class="stat rv" style="--d:.08s"><b><em class="cnt" data-to="25">0</em></b><span>wersji Minecrafta, od 1.19.4 do 26.3</span></div>
     <div class="stat rv" style="--d:.16s"><b><em class="cnt" data-to="0">0</em> zł</b><span>za launcher, mody i aktualizacje</span></div>
     <div class="stat rv" style="--d:.24s"><b><em class="cnt" data-to="1">0</em> klik</b><span>od otwarcia launchera do gry</span></div>
   </div>
@@ -658,8 +665,21 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
   <!-- ============ FUNKCJE ============ -->
   <section id="funkcje">
     <div class="wrap">
-      <div class="shead rv"><h2>Wszystko, czego potrzebujesz, <span class="grad">w jednym miejscu</span></h2><p>Launcher sam pobiera Javę, Fabrica i mody, pilnuje ich zgodności i aktualizuje się bez Twojej pomocy.</p></div>
+      <div class="shead rv"><h2>Wszystko, czego potrzebujesz, <span class="grad">w jednym miejscu</span></h2><p>Launcher sam pobiera Javę, Fabrica (albo Quilta) i mody, pilnuje ich zgodności i aktualizuje się bez Twojej pomocy.</p></div>
       <div class="bento">
+        <div class="card c4 rv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h7M16 9h1M8 21h8"/></svg></div>
+          <h3>Dezo Mod: Twój klient w grze</h3>
+          <p>Nasz własny mod klienta. Czyste menu główne, „Dezo Client” w F3 i w tytule okna, a pod ESC ekran „Modyfikacje klienta” z zakładkami Funkcje, HUD, Optymalizacje i Mody. Twoje ustawienia zostają takie, jak je zostawisz.</p>
+          <div class="chips"><span>Skala hotbara</span><span>Czat u góry</span><span>Wytrzymałość zbroi</span><span>Lepszy spławik</span><span>Skala F3</span><span>Kompaktowy głód</span></div>
+          <div class="fps"><div><b class="grad">38</b>opcji HUD</div><div><b>4</b>optymalizacje</div><div><b>1.20.4–1.21.4</b>oraz 1.21.11</div></div>
+        </div>
+        <div class="card c2 rv" style="--d:.08s">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Polski albo English</h3>
+          <p>Język launchera zmieniasz w Ustawieniach i działa od razu, bez ponownego uruchamiania.</p>
+          <div class="accs"><div><span class="lg pl"></span>Polski<small>domyślny</small></div><div><span class="lg en">EN</span>English<small>nowość</small></div></div>
+        </div>
         <div class="card c4 rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
           <h3>Wydajność na każdym sprzęcie</h3>
@@ -674,8 +694,8 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
         </div>
         <div class="card c3 rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></div>
-          <h3>Mody z Modrinth</h3>
-          <p>Wyszukaj i zainstaluj mod jednym kliknięciem. Wymagane biblioteki launcher pobierze sam, a każdy mod możesz wyłączyć bez usuwania.</p>
+          <h3>Mody z Modrinth i własne pliki</h3>
+          <p>Wyszukaj mod na Modrinth albo po prostu przeciągnij plik .jar do launchera. Zakładki Odkrywaj, Bazowe i Własne trzymają porządek, a każdy mod, także bazowy, wyłączysz bez usuwania.</p>
           <div class="chips" id="chips"><span>Sodium</span><span>Iris Shaders</span><span>Zoomify</span><span>Mod Menu</span><span>Lithium</span><span>Simple Voice Chat</span></div>
         </div>
         <div class="card c3 rv" style="--d:.08s">
@@ -692,8 +712,8 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
         <div class="card c4 rv" style="--d:.08s">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Bez psucia gry</h3>
-          <p>Launcher sprawdza każdy mod przed startem: usuwa duplikaty, mody na złą wersję i te na Forge, a brakujące zależności dociąga sam. Java jest w zestawie.</p>
-          <div class="fps"><div><b class="grad">0</b>ręcznej konfiguracji</div><div><b>Java 21</b>w zestawie</div><div><b>Fabric</b>zawsze aktualny</div></div>
+          <p>Launcher sprawdza każdy mod przed startem: usuwa duplikaty, mody na złą wersję i te na Forge, a brakujące zależności dociąga sam. Gdy na daną wersję nie ma Fabrica, gra uruchomi się z Quiltem.</p>
+          <div class="fps"><div><b class="grad">0</b>ręcznej konfiguracji</div><div><b>Java 17–25</b>dobierana sama</div><div><b>Fabric</b>albo Quilt</div></div>
         </div>
       </div>
     </div>
@@ -704,7 +724,17 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
     <div class="wrap">
       <div class="shead rv"><h2>Co nowego w <span class="grad">DezoClient</span></h2><p>Ostatnie wersje launchera. Aktualizacja instaluje się z poziomu launchera.</p></div>
       <div class="tl">
-        <div class="rel new rv"><div class="v"><b>v4.4</b><span>NAJNOWSZA</span></div><ul>
+        <div class="rel new rv"><div class="v"><b>v4.6</b><span>NAJNOWSZA</span></div><ul>
+          <li><span><b>Dezo Mod:</b> własny mod klienta z ekranem „Modyfikacje klienta”, 38 opcjami HUD i optymalizacjami</span></li>
+          <li><span><b>Czyste menu główne</b> i „Dezo Client” w F3 oraz w tytule okna; Medal dalej wykrywa grę</span></li>
+          <li><span><b>Wersje od 1.19.4 do 26.3,</b> każda z Fabriciem, a gdy go nie ma, z Quiltem</span></li>
+          <li><span><b>Język angielski:</b> przełącznik Polski / English działa od razu</span></li>
+          <li><span><b>Nowa zakładka Mody:</b> Odkrywaj, Bazowe i Własne oraz przeciąganie plików .jar</span></li>
+          <li><span><b>Mody bazowe do wyłączenia</b> jednym przełącznikiem, na każdej wersji</span></li>
+          <li><span><b>Porządek w plikach:</b> wszystko w %APPDATA%\.dezoclient (game, mods, runtime, logs)</span></li>
+          <li><span><b>Status w Discordzie</b> robi teraz mod Simple RPC; usunęliśmy osobną opcję nakładki</span></li>
+        </ul></div>
+        <div class="rel rv"><div class="v"><b>v4.4</b></div><ul>
           <li><span><b>Nowy wygląd Kokpit:</b> menu na górze i ekran gry na całą szerokość</span></li>
           <li><span><b>Szybki wybór wersji</b> prosto na ekranie gry</span></li>
           <li><span><b>Wymagane aktualizacje:</b> wszyscy grają na bezpiecznej, aktualnej wersji</span></li>
@@ -734,6 +764,7 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
             <div class="ck"><span class="s"></span>Pliki launchera nienaruszone<small>OK</small></div>
             <div class="ck"><span class="s"></span>Aktualizacja z oficjalnego źródła<small>SHA-256</small></div>
             <div class="ck"><span class="s"></span>Mody zgodne z wersją gry<small>1.21.4</small></div>
+            <div class="ck"><span class="s"></span>Dezo Mod zgodny z wersją<small>1.7.0</small></div>
             <div class="ck"><span class="s"></span>Java gotowa do gry<small>Java 21</small></div>
             <div class="ck"><span class="s"></span>Sesja Microsoft zaszyfrowana<small>Windows</small></div>
           </div>
@@ -780,7 +811,8 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
           <div class="pbox loc rv" style="--d:.14s">
             <h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Zostaje na Twoim komputerze</h3>
             <ul class="loclist">
-              <li><span><b>Ustawienia</b> launchera</span></li>
+              <li><span><b>Ustawienia</b> launchera i Dezo Moda</span></li>
+              <li><span><b>Gra i mody</b> w folderze %APPDATA%\.dezoclient</span></li>
               <li><span><b>Sesja Microsoft</b>, zaszyfrowana</span></li>
               <li><span><b>Logi</b> launchera i gry: nie wysyłamy ich automatycznie</span></li>
             </ul>
@@ -792,16 +824,17 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
         <ul class="netlist" style="grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))">
           <li><span><b>Microsoft i Mojang:</b> logowanie, certyfikat gracza, skiny i pliki gry</span></li>
           <li><span><b>Modrinth:</b> wyszukiwanie i pobieranie modów</span></li>
-          <li><span><b>GitHub:</b> sprawdzanie i pobieranie aktualizacji</span></li>
+          <li><span><b>GitHub:</b> aktualizacje launchera i ustawienia statusu w Discordzie</span></li>
           <li><span><b>Cloudflare:</b> hosting serwera DezoClient (obsługuje połączenie, w tym adres IP)</span></li>
-          <li><span><b>Fabric i Adoptium:</b> biblioteki Fabric i Java</span></li>
+          <li><span><b>Adoptium:</b> Java dobrana do wersji gry</span></li>
           <li><span><b>mc-heads.net i minotar.net:</b> obrazki skinów i głów graczy</span></li>
           <li><span><b>Serwery partnerskie:</b> ping i liczba graczy na liście serwerów</span></li>
-          <li><span><b>Discord:</b> status gry w aplikacji Discord, lokalnie na Twoim komputerze</span></li>
+          <li><span><b>Discord:</b> status gry przez mod Simple RPC, lokalnie na Twoim komputerze</span></li>
+          <li><span><b>Fabric i Quilt:</b> silnik modów; Quilt tylko, gdy na daną wersję nie ma Fabrica</span></li>
         </ul>
       </div>
       <div class="rights rv">
-        <p>Chcesz zobaczyć albo usunąć swoje dane? Napisz do nas na Discordzie. Dane graczy przechowujemy, dopóki nie poprosisz o ich usunięcie. Historię banów zachowujemy, żeby bany działały.<small>Ta strona nie używa ciasteczek ani narzędzi analitycznych; czcionki ładuje z Google Fonts. Ostatnia aktualizacja: 12 listopada 2026.</small></p>
+        <p>Chcesz zobaczyć albo usunąć swoje dane? Napisz do nas na Discordzie. Dane graczy przechowujemy, dopóki nie poprosisz o ich usunięcie. Historię banów zachowujemy, żeby bany działały.<small>Ta strona nie używa ciasteczek ani narzędzi analitycznych; czcionki ładuje z Google Fonts. Ostatnia aktualizacja: 28 listopada 2026.</small></p>
         <a class="btn gh dc js-dc" href="#discord">Napisz na Discordzie</a>
       </div>
     </div>
@@ -831,11 +864,13 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
         <details open><summary><span>Czy DezoClient jest darmowy?</span><i>+</i></summary><p>Tak. Launcher, mody i aktualizacje są całkowicie darmowe, bez subskrypcji i reklam.</p></details>
         <details><summary><span>Czy DezoClient jest bezpieczny?</span><i>+</i></summary><p>Tak. Hasło wpisujesz tylko w oknie Microsoftu, aktualizacje pochodzą wyłącznie z oficjalnych wydań i są sprawdzane sumą kontrolną, a kod launchera jest chroniony przed przeróbkami. Pobieraj go tylko z tej strony.</p></details>
         <details><summary><span>Dlaczego Windows pokazuje ostrzeżenie SmartScreen?</span><i>+</i></summary><p>To częste przy nowych programach od niezależnych twórców, którzy nie mają płatnego certyfikatu podpisu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”.</p></details>
-        <details><summary><span>Jakie są wymagania?</span><i>+</i></summary><p>64-bitowy Windows 10 lub 11. Javę launcher ma w zestawie i sam ją skonfiguruje.</p></details>
+        <details><summary><span>Jakie są wymagania?</span><i>+</i></summary><p>64-bitowy Windows 10 lub 11. Javę launcher ma w zestawie, a gdy wersja gry potrzebuje innej, sam ją pobierze.</p></details>
         <details><summary><span>Czy mogę grać bez oryginalnego Minecrafta?</span><i>+</i></summary><p>Tak. Wpisz nick w trybie offline i graj na serwerach non-premium. Jeśli masz oryginał, zaloguj się przez Microsoft.</p></details>
         <details><summary><span>Dlaczego launcher wymaga aktualizacji?</span><i>+</i></summary><p>Gdy wychodzi nowa wersja, stara przestaje działać, żeby wszyscy grali na aktualnym i bezpiecznym launcherze. Aktualizacja to jeden przycisk i chwila czekania.</p></details>
         <details><summary><span>Dostałem bana. Co teraz?</span><i>+</i></summary><p>Ban obejmuje cały komputer, więc zmiana nicku ani ponowna instalacja nie pomogą. Jeśli uważasz, że ban jest niesłuszny, odwołaj się na naszym Discordzie.</p></details>
-        <details><summary><span>Jak instalować mody?</span><i>+</i></summary><p>W zakładce Mody wyszukaj mod z Modrinth i kliknij Pobierz. Wymagane biblioteki dociągną się same, a każdy mod możesz potem wyłączyć przełącznikiem.</p></details>
+        <details><summary><span>Jak instalować mody?</span><i>+</i></summary><p>W zakładce Mody wyszukaj mod z Modrinth i kliknij Pobierz albo przeciągnij plik .jar prosto do launchera: trafi do zakładki Własne. Wymagane biblioteki dociągną się same, a każdy mod, także bazowy, możesz wyłączyć przełącznikiem.</p></details>
+        <details><summary><span>Czym jest Dezo Mod?</span><i>+</i></summary><p>To nasz własny mod, który launcher instaluje razem z grą. Porządkuje menu główne i daje ekran „Modyfikacje klienta” (w menu głównym i pod ESC) z opcjami HUD, jasności i optymalizacji. Działa na wersjach 1.20.4–1.21.4 oraz 1.21.11, a jak każdy mod bazowy możesz go wyłączyć.</p></details>
+        <details><summary><span>Gdzie są pliki gry?</span><i>+</i></summary><p>Wszystko jest w folderze %APPDATA%\.dezoclient: gra w „game”, mody w „mods” (osobno bazowe i własne), Java w „runtime”, a logi w „logs”. Folder otworzysz też przyciskiem w launcherze.</p></details>
       </div>
     </div>
   </section>
@@ -850,7 +885,7 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
       <h2 class="rv">Gotowy na <span class="grad">płynną grę?</span></h2>
       <p class="lead rv">Pobierz DezoClient, wybierz wersję i graj bez lagów.</p>
       <div class="cta rv">
-        <a class="btn pr js-dl" href="#">Pobierz DezoClient <small class="js-ver">v4.4</small></a>
+        <a class="btn pr js-dl" href="#">Pobierz DezoClient <small class="js-ver">v4.6</small></a>
         <a class="btn gh dc js-dc" href="#discord">Dołącz do Discorda</a>
       </div>
     </div>
@@ -876,7 +911,7 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
   // Wydania instalatora na GitHubie. "latest" zawsze wskazuje najnowszą wersję, więc linku nie trzeba zmieniać.
   var RELEASES="https://github.com/Karpatek-dack0/launcher-site/releases";
   var DOWNLOAD_URL=RELEASES+"/latest/download/DezoClient-Setup.exe";
-  var VERSION="v4.4";
+  var VERSION="v4.6";
   // Link zaproszenia na Discord (np. https://discord.gg/xxxx). Puste = komunikat „wkrótce”.
   var DISCORD_URL="";
 
@@ -998,11 +1033,11 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
   var STEPS=[
     async function(){ // Graj: zmiana wersji i uruchomienie gry
       resetPlay();
-      await moveTo(chipsv[5]);await click();chipsv.forEach(function(c){c.classList.remove("on")});chipsv[5].classList.add("on");lps.textContent="Minecraft 1.21.11 · Fabric";await wait(500);
-      await moveTo(chipsv[4]);await click();chipsv.forEach(function(c){c.classList.remove("on")});chipsv[4].classList.add("on");lps.textContent="Minecraft 1.21.4 · Fabric";await wait(400);
+      await moveTo(chipsv[3]);await click();chipsv.forEach(function(c){c.classList.remove("on")});chipsv[3].classList.add("on");lps.textContent="Minecraft 1.21.11 · Fabric";await wait(500);
+      await moveTo(chipsv[2]);await click();chipsv.forEach(function(c){c.classList.remove("on")});chipsv[2].classList.add("on");lps.textContent="Minecraft 1.21.4 · Fabric";await wait(400);
       await moveTo(lplay,.45,.5);await click();
       lplay.classList.add("run");lpl.textContent="URUCHAMIANIE…";lstat.classList.add("on");
-      var msgs=["Sprawdzanie modów…","Przygotowanie Javy 21…","Pobieranie zasobów: 64%","Uruchamianie gry…"];
+      var msgs=["Sprawdzanie modów…","Dezo Mod gotowy","Przygotowanie Javy 21…","Uruchamianie gry…"];
       lpb.style.transition="width .9s linear";
       for(var i=0;i<msgs.length;i++){lstat.textContent=msgs[i];lps.textContent=msgs[i];lpb.style.width=((i+1)/msgs.length*100)+"%";await wait(900)}
       lplay.classList.remove("run");lplay.classList.add("game");lpl.textContent="W GRZE";lps.textContent="Miłej gry!";lstat.textContent="Gra działa · 240 FPS";lstat.classList.add("ok");lpb.style.width="0";
@@ -1024,15 +1059,18 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
       await wait(2200);scp.textContent="Kopiuj IP";await wait(400);
     },
     async function(){ // Ustawienia: RAM i przełącznik
-      setRam(4);q("#tgh").classList.remove("on");var updb=q("#updb");updb.className="lbtn";updb.textContent="Szukaj";
+      setRam(4);q("#tgh").classList.remove("on");qa("#lang b").forEach(function(b,i){b.classList.toggle("on",i===0)});var updb=q("#updb");updb.className="lbtn";updb.textContent="Szukaj";
       await moveTo(rth);await click();
       for(var g=5;g<=8;g++){setRam(g);var p=posOf(rth);cx=p.x;cy=p.y;cur.style.transitionDuration="220ms";cur.style.transform="translate("+(cx-3)+"px,"+(cy-2)+"px)";await wait(240)}
       await wait(300);await moveTo(q("#tgh"));await click();q("#tgh").classList.add("on");await wait(500);
+      var lb=[].slice.call(qa("#lang b"));
+      await moveTo(lb[1]);await click();lb[0].classList.remove("on");lb[1].classList.add("on");ltoastShow("Language: English");await wait(1000);
+      await moveTo(lb[0]);await click();lb[1].classList.remove("on");lb[0].classList.add("on");ltoastShow("Język: polski");await wait(600);
       await moveTo(updb);await click();updb.textContent="Szukam…";await wait(900);updb.className="lbtn ok";updb.textContent="Najnowsza ✓";
       await wait(1600);
     }];
 
-  var STEP_SEC=[9.6,8.9,5.2,8.6]; // przybliżony czas kroku (pasek postępu pod przyciskami)
+  var STEP_SEC=[9.6,8.9,5.2,12.6]; // przybliżony czas kroku (pasek postępu pod przyciskami)
   function fillStep(i){stepBtns.forEach(function(b){var f=q("i",b);f.style.transition="none";f.style.width="0"});var f=q("i",stepBtns[i]);void f.offsetWidth;f.style.transition="width "+STEP_SEC[i]+"s linear";f.style.width="100%"}
   async function runFrom(start){
     var my=++tok;running=true;var i=start;
