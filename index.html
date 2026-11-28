@@ -126,8 +126,7 @@ header.solid{background:rgba(9,9,12,.8);backdrop-filter:blur(14px);-webkit-backd
 .lic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#8f8e98}
 .lic svg{width:16px;height:16px}
 .lprof{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:11px;background:#131318;border:1px solid rgba(255,255,255,.06)}
-.face{width:28px;height:28px;border-radius:7px;image-rendering:pixelated;
-  background:linear-gradient(#3b2a1d,#3b2a1d) 0 0/28px 8px no-repeat,linear-gradient(#fff,#fff) 4px 14px/4px 3px no-repeat,linear-gradient(#523d89,#523d89) 8px 14px/3px 3px no-repeat,linear-gradient(#523d89,#523d89) 17px 14px/3px 3px no-repeat,linear-gradient(#fff,#fff) 20px 14px/4px 3px no-repeat,linear-gradient(#6a4030,#6a4030) 10px 20px/8px 3px no-repeat,#b88a6a}
+.face{width:28px;height:28px;border-radius:7px;image-rendering:pixelated;background:#2b2233}
 .lprof b{display:block;font-size:12px}
 .lprof small{display:flex;align-items:center;gap:5px;font-size:10px;color:#8f8e98}
 .lprof small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ms);box-shadow:0 0 8px var(--ms)}
@@ -966,29 +965,86 @@ details p{margin:0;padding:0 3rem 1.4rem 0;color:var(--mu);animation:fadeUp .45s
   function tiltUpdate(){if(R)return;var r=tilt.getBoundingClientRect(),vh=innerHeight;var p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));
     tilt.style.setProperty("--rx",(18*(1-p)).toFixed(2)+"deg");tilt.style.setProperty("--sc",(.93+.07*p).toFixed(3))}
 
-  // postać 3D (bloki jak w Minecrafcie, wymiary 64x128)
-  var SK="#b88a6a",HAIR="#3b2a1d",SHIRT="#2fa1b5",PANTS="#3b43a8",SHOE="#55565f";
-  var FACE="linear-gradient("+HAIR+","+HAIR+") 0 0/32px 8px no-repeat,linear-gradient(#fff,#fff) 4px 16px/4px 4px no-repeat,linear-gradient(#523d89,#523d89) 8px 16px/4px 4px no-repeat,linear-gradient(#523d89,#523d89) 20px 16px/4px 4px no-repeat,linear-gradient(#fff,#fff) 24px 16px/4px 4px no-repeat,linear-gradient(#6a4030,#6a4030) 12px 24px/8px 4px no-repeat,"+SK;
-  var HEADSIDE="linear-gradient("+HAIR+" 0 10px,"+SK+" 10px)";
-  var ARM="linear-gradient("+SHIRT+" 0 16px,"+SK+" 16px)";
-  var LEG="linear-gradient("+PANTS+" 0 40px,"+SHOE+" 40px)";
+  // postać 3D: model jak w Minecrafcie (głowa 8x8x8, tułów 8x12x4, ręce i nogi 4x12x4)
+  // z własnym skinem 64x64 rysowanym w kodzie (postać DezoClient: czapka, bluza z logo, jeansy)
+  var SKIN=(function(){
+    var c=document.createElement("canvas");c.width=c.height=64;var g=c.getContext("2d");
+    var C={beanie:"#ff7a3d",band:"#d9572a",hair:"#2b2233",skin:"#d29a74",skinD:"#b98060",eyeW:"#f4f3f1",eye:"#1f1a2b",mouth:"#8a4b3c",
+      hood:"#ff3f7a",hoodD:"#c42c5f",top:"#ff7a3d",topD:"#e0652f",str:"#f4f3f1",logo:"#1b1b22",pants:"#2f2f3c",pantsD:"#23232d",shoe:"#ecebf0",sole:"#8e8c98",accent:"#ff3f7a"};
+    function px(x,y,col){
+      if(!col)return;
+      var n=Math.sin(x*12.9898+y*78.233)*43758.5453;n=n-Math.floor(n);
+      var f=1+(col===C.skin||col===C.skinD?.03:.08)*(n-.5)*2;
+      var r=parseInt(col.substr(1,2),16),gr=parseInt(col.substr(3,2),16),b=parseInt(col.substr(5,2),16);
+      g.fillStyle="rgb("+[r,gr,b].map(function(v){return Math.max(0,Math.min(255,Math.round(v*f)))}).join(",")+")";g.fillRect(x,y,1,1);
+    }
+    // rozkład ścian jak w skinie Minecrafta: góra, dół, prawa, przód, lewa, tył
+    function part(ox,oy,w,h,d,fn){
+      var F={top:[ox+d,oy,w,d],bottom:[ox+d+w,oy,w,d],right:[ox,oy+d,d,h],front:[ox+d,oy+d,w,h],left:[ox+d+w,oy+d,d,h],back:[ox+2*d+w,oy+d,w,h]};
+      Object.keys(F).forEach(function(k){var f=F[k];for(var y=0;y<f[3];y++)for(var x=0;x<f[2];x++)px(f[0]+x,f[1]+y,fn(k,x,y))});
+    }
+    var LOGO=[[1,1,0],[1,0,1],[1,0,1],[1,1,0]];
+    part(0,0,8,8,8,function(k,x,y){ // głowa
+      if(k==="top")return C.beanie;if(k==="bottom")return C.skinD;
+      if(y<2)return C.beanie;if(y===2)return C.band;
+      if(k==="back")return C.hair;
+      if(k==="front"){
+        if(y===3)return x<=2||x>=6?C.hair:C.skin;
+        if(y===4)return x===1||x===5?C.eyeW:x===2||x===6?C.eye:C.skin;
+        if(y===5)return x===3||x===4?C.skinD:C.skin;
+        if(y===6)return x===3||x===4?C.mouth:C.skin;
+        return C.skin;
+      }
+      var fx=k==="right"?7-x:x; // odległość od przodu głowy
+      if(y===3||fx>=4)return C.hair;
+      if(fx===3&&(y===5||y===6))return C.skinD; // ucho
+      return C.skin;
+    });
+    part(16,16,8,12,4,function(k,x,y){ // tułów: bluza z kapturem i logo, jeansy
+      if(k==="top")return x>=2&&x<=5?C.hood:C.top;if(k==="bottom")return C.pants;
+      if(y>=10)return C.pants;if(y===9)return C.hood;
+      if(k==="front"){
+        if(y===0)return x>=2&&x<=5?C.hood:C.top;
+        if(y===1)return x===2||x===5?C.hood:x===3||x===4?C.logo:C.top;
+        if((y===2&&(x===2||x===5))||(y===3&&x===2))return C.str;
+        if(y>=3&&y<=6&&x>=3&&x<=5&&LOGO[y-3][x-3])return C.logo;
+        if(y===8&&x>=1&&x<=6)return C.topD;
+        return C.top;
+      }
+      if(k==="back"){
+        if(y<=1&&x>=1&&x<=6)return y===1&&(x===3||x===4)?C.hoodD:C.hood;
+        if(y===2&&x>=2&&x<=5)return C.hood;
+      }
+      return C.top;
+    });
+    function arm(k,x,y){if(k==="top")return C.top;if(k==="bottom")return C.skinD;if(y>=10)return C.skin;if(y===9)return C.hood;return C.top}
+    function leg(k,x,y){if(k==="top")return C.pants;if(k==="bottom"||y===11)return C.sole;if(y===10)return (k==="left"||k==="right")&&x===1?C.accent:C.shoe;if(y===9)return C.pantsD;return C.pants}
+    part(40,16,4,12,4,arm);part(32,48,4,12,4,arm);   // prawa i lewa ręka
+    part(0,16,4,12,4,leg);part(16,48,4,12,4,leg);    // prawa i lewa noga
+    return c.toDataURL();
+  })();
+  var PX=4; // 1 piksel skina = 4 px modelu
   function box(p,o){
     var b=document.createElement("div");b.className="bx"+(o.cls?" "+o.cls:"");b.style.width=o.w+"px";b.style.height=o.h+"px";
     b.style.setProperty("--x",o.x+"px");b.style.setProperty("--y",o.y+"px");b.style.transform="translate3d("+o.x+"px,"+o.y+"px,0)";
-    var w=o.w,h=o.h,d=o.d,c=o.c;
-    [["f",w,h,0,0,"translateZ("+d/2+"px)",c.f],["k",w,h,0,0,"rotateY(180deg) translateZ("+d/2+"px)",c.k||c.f],
-     ["r",d,h,(w-d)/2,0,"rotateY(90deg) translateZ("+w/2+"px)",c.s||c.f],["l",d,h,(w-d)/2,0,"rotateY(-90deg) translateZ("+w/2+"px)",c.s||c.f],
-     ["t",w,d,0,(h-d)/2,"rotateX(90deg) translateZ("+h/2+"px)",c.t||c.f],["u",w,d,0,(h-d)/2,"rotateX(-90deg) translateZ("+h/2+"px)",c.u||c.f]
+    var w=o.w,h=o.h,d=o.d,W=w/PX,H=h/PX,D=d/PX,u=o.uv[0],v=o.uv[1];
+    function tex(tu,tv){return "url("+SKIN+") "+(-tu*PX)+"px "+(-tv*PX)+"px/"+(64*PX)+"px "+(64*PX)+"px no-repeat"}
+    // r = ściana po prawej stronie ekranu (lewy bok postaci), l = po lewej (prawy bok postaci)
+    [["f",w,h,0,0,"translateZ("+d/2+"px)",tex(u+D,v+D)],["k",w,h,0,0,"rotateY(180deg) translateZ("+d/2+"px)",tex(u+2*D+W,v+D)],
+     ["r",d,h,(w-d)/2,0,"rotateY(90deg) translateZ("+w/2+"px)",tex(u+D+W,v+D)],["l",d,h,(w-d)/2,0,"rotateY(-90deg) translateZ("+w/2+"px)",tex(u,v+D)],
+     ["t",w,d,0,(h-d)/2,"rotateX(90deg) translateZ("+h/2+"px)",tex(u+D,v)],["u",w,d,0,(h-d)/2,"rotateX(-90deg) translateZ("+h/2+"px)",tex(u+D+W,v)]
     ].forEach(function(f){var i=document.createElement("i");i.className=f[0];i.style.width=f[1]+"px";i.style.height=f[2]+"px";i.style.left=f[3]+"px";i.style.top=f[4]+"px";i.style.transform=f[5];i.style.background=f[6];b.appendChild(i)});
     p.appendChild(b);
   }
   var rot=q("#rot");
-  box(rot,{w:32,h:32,d:32,x:16,y:0,c:{f:FACE,k:HAIR,s:HEADSIDE,t:HAIR,u:SK}});
-  box(rot,{w:32,h:48,d:16,x:16,y:32,c:{f:SHIRT,t:SHIRT,u:SHIRT}});
-  box(rot,{w:16,h:48,d:16,x:0,y:32,cls:"arm-l",c:{f:ARM,t:SHIRT,u:SK}});
-  box(rot,{w:16,h:48,d:16,x:48,y:32,cls:"arm-r",c:{f:ARM,t:SHIRT,u:SK}});
-  box(rot,{w:16,h:48,d:16,x:16,y:80,c:{f:LEG,t:PANTS,u:SHOE}});
-  box(rot,{w:16,h:48,d:16,x:32,y:80,c:{f:LEG,t:PANTS,u:SHOE}});
+  box(rot,{w:32,h:32,d:32,x:16,y:0,uv:[0,0]});                    // głowa
+  box(rot,{w:32,h:48,d:16,x:16,y:32,uv:[16,16]});                 // tułów
+  box(rot,{w:16,h:48,d:16,x:0,y:32,cls:"arm-l",uv:[40,16]});      // prawa ręka postaci (po lewej na ekranie)
+  box(rot,{w:16,h:48,d:16,x:48,y:32,cls:"arm-r",uv:[32,48]});     // lewa ręka postaci
+  box(rot,{w:16,h:48,d:16,x:16,y:80,uv:[0,16]});                  // prawa noga
+  box(rot,{w:16,h:48,d:16,x:32,y:80,uv:[16,48]});                 // lewa noga
+  // ta sama twarz w awatarze profilu (przód głowy: 8x8 px skina w polu 28 px)
+  qa(".face").forEach(function(el){el.style.background="url("+SKIN+") -28px -28px/224px 224px no-repeat"});
 
   // zakładki w oknie
   var lnavBtns=[].slice.call(qa("#lnav button")),lind=q("#lind"),panes=[].slice.call(qa(".lpane",lw)),stepBtns=[].slice.call(qa("#tour .st")),curTab=0;
