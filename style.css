@@ -24,6 +24,8 @@ header .w{display:flex;align-items:center;gap:34px;height:72px}
 .logo img{width:38px;height:38px}
 nav{display:flex;gap:6px}nav a{padding:10px 14px;text-decoration:none;color:#ddd3cb;font-size:16px}nav a:hover{color:var(--hot)}
 header .btn{min-height:44px;padding:0 20px;font-size:16px;border-radius:10px}
+.dci{display:grid;place-items:center;width:44px;height:44px;margin-right:-18px;border-radius:10px;color:#ddd3cb}.dci:hover{color:#fff;background:#5865f2}.dci svg{width:24px;height:24px}
+.hero .btn{vertical-align:top}.btn.dc{background:#5865f2;color:#fff;margin-left:12px}.btn.dc:hover{background:#6f7af5}.btn.dc svg{width:26px;height:26px}
 
 /* scena: niebo, slonce, ziemia. Slonce chowa sie za gory przy przewijaniu */
 .hero{--k:3;--sx:72vw;position:relative;height:clamp(720px,100svh,900px);overflow:hidden;isolation:isolate}
@@ -163,9 +165,10 @@ footer p{max-width:62ch}footer a{display:inline-flex;align-items:center;min-heig
   .mods{grid-template-columns:minmax(0,1fr)}.game dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
-  .hero{--sx:62vw;height:860px}.s2{margin-bottom:-80px}.hero::after{background:linear-gradient(#09090c00,var(--bg)) bottom/100% 90px no-repeat}
+  .hero{--sx:62vw;height:960px}.s2{margin-bottom:-80px}.hero::after{background:linear-gradient(#09090c00,var(--bg)) bottom/100% 90px no-repeat}
   .hero .w{justify-content:flex-start;padding-top:112px;padding-bottom:0}
   .hero .go,.hero .btn{width:100%}
+  .btn.dc{margin:12px 0 0}.dci{display:none}
   dialog{padding:22px 18px 20px}.os{gap:12px}.os>div{padding:22px 12px 12px}.os .ic{width:58px;height:58px}.os h3{font-size:21px}.os p{font-size:14px;margin-bottom:16px}.os .btn,.soon{font-size:16px;padding:0 8px}
   .birds{top:62%}.sc{bottom:-70px}
   .tabs{gap:0 22px}.tabs button{font-size:17px}
