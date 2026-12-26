@@ -149,7 +149,7 @@ details p+p{margin-top:-10px}
 /* koniec: paski jak w logo, coraz grubsze */
 .end{color:var(--ink);padding:0;background:var(--bg)}
 .end i{display:block;background:var(--or)}
-.end .in{background:var(--or);padding-block:clamp(56px,7vw,96px)}
+.end div.in{background:var(--or);padding-block:clamp(56px,7vw,96px)}
 .end .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .end h2{font-size:clamp(38px,6vw,76px);max-width:11ch}
 .end .btn{background:var(--ink);color:#fff}.end .btn:hover{background:#2c160c}
@@ -178,3 +178,20 @@ footer p{max-width:62ch}footer a{display:inline-flex;align-items:center;min-heig
   .end .btn{width:100%}.end .w>div{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}.birds,.emb,.star,.smoke,.lamp{display:none}.r,.end i.r{opacity:1;translate:none;scale:none}}
+
+/* nowosci i kosmetyki */
+.news{padding-top:0}
+.news dl{display:grid;grid-template-columns:repeat(2,1fr);gap:40px clamp(32px,6vw,88px);margin-top:44px}
+.news dt{font-weight:700;font-size:21px;letter-spacing:-.02em}.news dd{margin-top:8px;color:var(--mu)}
+.cos h3{margin:52px 0 20px}
+.cos ul{display:grid;gap:26px 18px}
+.cos li{text-align:center}.cos li img{margin-inline:auto;height:auto}
+.cos li span{display:block;margin-top:12px;font-size:16px;color:var(--mu)}
+.cos .wings{grid-template-columns:repeat(5,1fr)}.cos .wings img{width:min(100%,190px);image-rendering:pixelated}
+.cos .capes,.cos .hats{grid-template-columns:repeat(8,1fr)}
+.cos .capes img{width:min(100%,100px);aspect-ratio:5/8;image-rendering:pixelated}
+.cos .hats img{width:min(100%,130px)}
+@media(hover:hover){.cos li img{transition:translate .2s}.cos li:hover img{translate:0 -6px}}
+@media(max-width:1080px){header nav{display:none}}
+@media(max-width:900px){.cos .capes,.cos .hats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.news dl{grid-template-columns:1fr;gap:28px}.cos .wings{grid-template-columns:repeat(2,1fr)}.cos .capes img{width:72px}}
